@@ -13,8 +13,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Shop - Multi-Zone",
-  description: "E-commerce zone for multi-zone Next.js application",
+  title: "Blog - Multi-Zone",
+  description: "Content publishing zone for multi-zone Next.js application",
 };
 
 export default function RootLayout({
