@@ -1,0 +1,36 @@
+{
+  "name": "nextjs-multi-zone-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "home",
+    "blog",
+    "shop",
+    "docs",
+    "dashboard"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev:home\" \"npm run dev:blog\" \"npm run dev:shop\" \"npm run dev:docs\" \"npm run dev:dashboard\" --names \"home,blog,shop,docs,dash\" --prefix-colors \"cyan,magenta,yellow,green,blue\"",
+    "dev:home": "npm run dev --workspace=home -- -p 3000",
+    "dev:blog": "npm run dev --workspace=blog -- -p 3001",
+    "dev:shop": "npm run dev --workspace=shop -- -p 3002",
+    "dev:docs": "npm run dev --workspace=docs -- -p 3003",
+    "dev:dashboard": "npm run dev --workspace=dashboard -- -p 3004",
+    "build": "npm run build --workspaces",
+    "build:home": "npm run build --workspace=home",
+    "build:blog": "npm run build --workspace=blog",
+    "build:shop": "npm run build --workspace=shop",
+    "build:docs": "npm run build --workspace=docs",
+    "build:dashboard": "npm run build --workspace=dashboard",
+    "lint": "npm run lint --workspaces",
+    "clean": "npm run clean --workspaces && rm -rf node_modules",
+    "install:all": "npm install"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  },
+  "engines": {
+    "node": ">=18.17.0",
+    "npm": ">=9.0.0"
+  }
+}
